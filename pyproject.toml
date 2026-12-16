@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "semantic-pipeline-validator"
+version = "0.1.0"
+description = "Validates semantic pipeline definitions (Semantic Pipeline Specification) without generating a project."
+readme = "README.md"
+requires-python = ">=3.11"
+keywords = ["rdf", "shacl", "pipelines", "validation"]
+dependencies = [
+    "semantic-pipeline-compiler @ git+https://github.com/DiSHACLed/semantic-pipeline-compiler@v0.1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+semantic-pipeline-validate = "semantic_pipeline_validator.cli:main"
+
+[project.urls]
+Repository = "https://github.com/DiSHACLed/semantic-pipeline-validator"
+Specification = "https://github.com/DiSHACLed/semantic-pipeline-specification"
+
+[tool.hatch.metadata]
+# semantic-pipeline-compiler is installed straight from its GitHub repository.
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/semantic_pipeline_validator"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
